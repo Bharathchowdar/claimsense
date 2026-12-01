@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClaimSense</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div>
+            <h1>🚘ClaimSense</h1>
+            <p>AI-Assisted Motor Insurance Investigation Platform</p>
+        </div>
+
+        <div class="header-badge">
+            Human-In-The-Loop Enabled
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+    <section class="card">
+        <h2>📊 Dashboard Overview</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <h3>Total Claims</h3>
+                <span id="totalClaims">0</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Awaiting Review</h3>
+                <span id="awaitingReview">0</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>High Risk Claims</h3>
+                <span id="highRiskClaims">0</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Missing Documents</h3>
+                <span id="missingDocs">0</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLAIMS TABLE -->
+    <section class="card">
+        <div class="section-header">
+            <h2>📋 Claims Repository</h2>
+
+            <button onclick="loadClaims()">
+                Refresh Claims
+            </button>
+        </div>
+
+        <table id="claimsTable">
+            <thead>
+            <tr>
+                <th>Claim ID</th>
+                <th>Customer</th>
+                <th>Policy Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <!-- WORKSPACE -->
+    <div class="workspace-grid">
+
+        <!-- INVESTIGATION -->
+        <section class="card">
+
+            <h2>🔍 Claim Investigation Workspace</h2>
+
+            <input
+                type="text"
+                id="claimId"
+                placeholder="Enter Claim ID (Example: CLM1001)"
+            >
+
+            <div class="button-row">
+
+                <button onclick="analyseClaim()">
+                    Standard Analysis
+                </button>
+
+                <button onclick="investigateClaim()">
+                    Agent Investigation
+                </button>
+
+            </div>
+
+            <pre id="investigationResult">
+Select a claim and run investigation.
+            </pre>
+
+        </section>
+
+        <!-- CHATBOT -->
+        <section class="card">
+
+            <h2>🤖 Investigator Assistant</h2>
+
+            <div id="chatBox"></div>
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask about claim details, policy, missing documents..."
+            >
+
+            <button onclick="sendChat()">
+                Send Message
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- HUMAN APPROVAL -->
+    <section class="card approval-card">
+
+        <h2>✅ Human Decision Center</h2>
+
+        <p class="approval-note">
+            Final claim decision must always be made by a human investigator.
+        </p>
+
+        <input
+            type="text"
+            id="decisionClaim"
+            placeholder="Claim ID"
+        >
+
+        <div class="button-row">
+
+            <button
+                onclick="submitDecision('Approved')"
+                class="approve-btn">
+                Approve Claim
+            </button>
+
+            <button
+                onclick="submitDecision('Rejected')"
+                class="reject-btn">
+                Reject Claim
+            </button>
+
+            <button
+                onclick="submitDecision('Under Review')"
+                class="review-btn">
+                Request Investigation
+            </button>
+
+        </div>
+
+        <div id="decisionResult"></div>
+
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

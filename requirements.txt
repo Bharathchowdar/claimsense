@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+pydantic-settings
+pytest
+requests
+chromadb
+sentence-transformers
+numpy
+pandas
+httpx
+jinja2
+python-multipart
